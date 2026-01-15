@@ -1,0 +1,150 @@
+/* Netflix IMDB Ratings Extension Styles */
+
+.netflix-imdb-rating {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+  font-family: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.netflix-imdb-rating:hover {
+  opacity: 1;
+}
+
+.imdb-rating-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.imdb-label {
+  background: linear-gradient(135deg, #f5c518 0%, #f7d94c 100%);
+  color: #000000;
+  font-weight: bold;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.stars-container {
+  display: flex;
+  align-items: center;
+}
+
+.stars {
+  display: flex;
+  gap: 1px;
+}
+
+.star {
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.1s ease;
+}
+
+.star:hover {
+  transform: scale(1.1);
+}
+
+.star-filled {
+  color: #f5c518;
+  text-shadow: 0 0 3px rgba(245, 197, 24, 0.5);
+}
+
+.star-empty {
+  color: #666666;
+}
+
+.rating-text {
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 4px;
+  color: #ffffff;
+}
+
+.rating-error {
+  color: #888888;
+  font-style: italic;
+}
+
+/* Integration with Netflix's existing metadata styles */
+[data-uia="video-metadata"] .netflix-imdb-rating,
+.video-metadata .netflix-imdb-rating,
+.title-card-metadata .netflix-imdb-rating {
+  margin: 4px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .netflix-imdb-rating {
+    font-size: 12px;
+  }
+  
+  .star {
+    font-size: 12px;
+  }
+  
+  .rating-text {
+    font-size: 11px;
+  }
+}
+
+/* Dark theme compatibility */
+.netflix-imdb-rating {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Animation for loading state */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.netflix-imdb-rating .rating-text:contains("Loading") {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Hover effects for interactive elements */
+.netflix-imdb-rating:hover .imdb-label {
+  background: linear-gradient(135deg, #f7d94c 0%, #f5c518 100%);
+}
+
+.netflix-imdb-rating:hover .star-filled {
+  text-shadow: 0 0 5px rgba(245, 197, 24, 0.8);
+}
+
+/* Ensure proper z-index for popup overlays */
+.netflix-imdb-rating {
+  position: relative;
+  z-index: 1;
+}
+
+/* Integration with Netflix's modal styles */
+.video-modal .netflix-imdb-rating,
+.title-card-container .netflix-imdb-rating {
+  margin: 6px 0;
+}
+
+/* Style for different Netflix layouts */
+.bob-card .netflix-imdb-rating {
+  font-size: 13px;
+}
+
+.bob-card .star {
+  font-size: 13px;
+}
+
+.bob-card .rating-text {
+  font-size: 11px;
+}

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Netflix IMDB Ratings",
+  "version": "1.0",
+  "description": "Add IMDB ratings to Netflix movie and series info popups",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.netflix.com/*",
+    "http://www.omdbapi.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon.png",
+    "48": "icons/icon.png",
+    "128": "icons/icon.png"
+  }
+}
